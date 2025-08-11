@@ -1,0 +1,23 @@
+.item-container {
+	width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 2fr;
+  text-align: center;
+  border-bottom: 1px solid rgb(138, 138, 138);
+	align-items: center;
+	padding: 10px 0;
+}
+
+.item-container > span {
+	font-size: 20px;
+
+}
+
+.item-container .buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.item-container .buttons button{
+    margin: 0 10px;
+}
