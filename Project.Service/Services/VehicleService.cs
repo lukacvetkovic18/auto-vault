@@ -189,7 +189,7 @@ namespace Project.Service.Services
                 var totalCount = await query.CountAsync();
 
                 var pageNumber = pagingParameters.PageNumber < 1 ? 1 : pagingParameters.PageNumber;
-                var pageSize = pagingParameters.PageSize < 1 ? 10 : pagingParameters.PageSize;
+                var pageSize = (!pagingParameters.PageSize.HasValue || pagingParameters.PageSize.Value < 1) ? 10 : pagingParameters.PageSize.Value;
 
                 var items = await query
                     .Skip((pageNumber - 1) * pageSize)

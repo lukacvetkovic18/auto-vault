@@ -6,20 +6,8 @@ using System.Threading.Tasks;
 
 namespace Project.Service.Dtos
 {
-    public class VehicleModelPagingDto : IValidatableObject
+    public class VehicleModelPagingDto : PagingDtoBase
     {
-        [Range(1, int.MaxValue, ErrorMessage = "PageNumber must be at least 1.")]
-        public int PageNumber { get; set; } = 1;
-
-        [Range(1, 50, ErrorMessage = "PageSize must be between 1 and 50.")]
-        public int PageSize { get; set; } = 10;
-
-        public string? SortBy { get; set; } = "Name";
-        
-        public string? SortOrder { get; set; } = "asc";
-
-        public string? FilterByName { get; set; }
-
         [Range(1900, 2025, ErrorMessage = "FilterByFirstYear must be between 1900 and 2025.")]
         public int? FilterByFirstYear { get; set; }
 
@@ -28,12 +16,15 @@ namespace Project.Service.Dtos
 
         public ICollection<int> MakeIds { get; set; } = new List<int>();
 
-        // Validate
-        private static readonly string[] AllowedSortByColumns = ["Name", "Abrv", "ProductionStartYear"];
-        private static readonly string[] AllowedSortOrders = ["asc", "desc"];
+        protected override string[] AllowedSortByColumns { get; } = ["Name", "Abrv", "ProductionStartYear"];
 
-        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            foreach (var result in base.Validate(validationContext))
+            {
+                yield return result;
+            }
+
             if (FilterByFirstYear.HasValue && FilterByLastYear.HasValue)
             {
                 if (FilterByFirstYear > FilterByLastYear)
@@ -41,32 +32,6 @@ namespace Project.Service.Dtos
                     yield return new ValidationResult(
                         $"FilterByFirstYear cannot be greater than FilterByLastYear.",
                         [nameof(FilterByFirstYear), nameof(FilterByLastYear)]);
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(SortBy))
-            {
-                bool isValidSortBy = AllowedSortByColumns
-                    .Any(allowed => string.Equals(allowed, SortBy, StringComparison.OrdinalIgnoreCase));
-
-                if (!isValidSortBy)
-                {
-                    yield return new ValidationResult(
-                        $"SortBy must be one of the following values: {string.Join(", ", AllowedSortByColumns)}.",
-                        [nameof(SortBy)]);
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(SortOrder))
-            {
-                bool isValidSortOrder = AllowedSortOrders
-                    .Any(allowed => string.Equals(allowed, SortOrder, StringComparison.OrdinalIgnoreCase));
-
-                if (!isValidSortOrder)
-                {
-                    yield return new ValidationResult(
-                        $"SortOrder must be either 'asc' or 'desc'.",
-                        [nameof(SortOrder)]);
                 }
             }
         }
