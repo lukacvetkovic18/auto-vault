@@ -12,8 +12,17 @@ namespace Project.Service.Mappings
     {
         public MappingProfile()
         {
+            CreateMap<VehicleMake, VehicleMake>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Models, opt => opt.Ignore());
+
+            CreateMap<VehicleModel, VehicleModel>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.Make, opt => opt.Ignore());
+
             CreateMap<VehicleMakeRequestDto, VehicleMake>();
             CreateMap<VehicleModelRequestDto, VehicleModel>();
+            CreateMap<RegisterDto, User>();
             
             CreateMap<VehicleMake, VehicleMakeResponseDto>();
             CreateMap<VehicleModel, VehicleModelResponseDto>();

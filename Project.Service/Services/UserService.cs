@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -16,11 +17,13 @@ namespace Project.Service.Services
         private readonly AppDbContext _context;
         private readonly IPasswordHasher<User> _passwordHasher;
         private readonly ILogger<UserService> _logger;
+        private readonly IMapper _mapper;
 
-        public UserService(AppDbContext context, ILogger<UserService> logger)
+        public UserService(AppDbContext context, ILogger<UserService> logger, IMapper mapper)
         {
             _context = context;
             _logger = logger;
+            _mapper = mapper;
             _passwordHasher = new PasswordHasher<User>();
         }
 
@@ -52,11 +55,7 @@ namespace Project.Service.Services
                     throw new InvalidOperationException("A user with this email already exists.");
                 }
 
-                var user = new User
-                {
-                    FullName = dto.FullName,
-                    Email = dto.Email
-                };
+                var user = _mapper.Map<User>(dto);
 
                 user.PasswordHash = _passwordHasher.HashPassword(user, dto.Password);
 

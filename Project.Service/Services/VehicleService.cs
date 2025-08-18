@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
+using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Project.Service.Data;
@@ -15,11 +16,13 @@ namespace Project.Service.Services
     {
         private readonly AppDbContext _context;
         private readonly ILogger<VehicleService> _logger;
+        private readonly IMapper _mapper;
 
-        public VehicleService(AppDbContext context, ILogger<VehicleService> logger)
+        public VehicleService(AppDbContext context, ILogger<VehicleService> logger, IMapper mapper)
         {
             _context = context;
             _logger = logger;
+            _mapper = mapper;
         }
 
         // VehicleMake operations
@@ -152,9 +155,7 @@ namespace Project.Service.Services
                     return false;
                 }
 
-                existingMake.Name = make.Name;
-                existingMake.Abrv = make.Abrv;
-                existingMake.Country = make.Country;
+                _mapper.Map(make, existingMake);
 
                 _context.VehicleMakes.Update(existingMake);
                 await _context.SaveChangesAsync();
@@ -347,10 +348,7 @@ namespace Project.Service.Services
                     throw new ArgumentException($"VehicleMake with Id {model.MakeId} does not exist.");
                 }
 
-                existingModel.MakeId = model.MakeId;
-                existingModel.Name = model.Name;
-                existingModel.Abrv = model.Abrv;
-                existingModel.ProductionStartYear = model.ProductionStartYear;
+                _mapper.Map(model, existingModel);
 
                 if (model.Make != null)
                 {
