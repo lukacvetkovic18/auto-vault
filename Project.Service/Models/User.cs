@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Project.Service.Models
 {
-    public class User
+    public class User : IUser
     {
         public int Id { get; set; }
         public string FullName { get; set; } = string.Empty;

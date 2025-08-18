@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Project.Service.Dtos
 {
-    public class PagingResponseDto<T>
+    public class PagingResponseDto<T> : IPagingResponseDto<T>
     {
         public IEnumerable<T> Items { get; set; } = Array.Empty<T>();
         public int PageNumber { get; set; }

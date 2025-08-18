@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Project.Service.Models
 {
-    public class VehicleModel
+    public class VehicleModel : IVehicleModel
     {
         public int Id { get; set; }
         public int MakeId { get; set; }

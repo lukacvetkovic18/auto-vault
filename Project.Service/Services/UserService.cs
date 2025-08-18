@@ -20,14 +20,14 @@ namespace Project.Service.Services
             _passwordHasher = new PasswordHasher<User>();
         }
 
-        public async Task<User?> GetUserByEmailAsync(string email)
+        public async Task<IUser?> GetUserByEmailAsync(string email)
         {
             return await _context.Users
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Email == email);
         }
 
-        public async Task<User> CreateUserAsync(RegisterDto dto)
+        public async Task<IUser> CreateUserAsync(RegisterDto dto)
         {
             var existingUser = await _context.Users
                 .AsNoTracking()
@@ -52,7 +52,7 @@ namespace Project.Service.Services
             return user;
         }
 
-        public async Task<User?> ValidateCredentialsAsync(string email, string password)
+        public async Task<IUser?> ValidateCredentialsAsync(string email, string password)
         {
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
             if (user != null)

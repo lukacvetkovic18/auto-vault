@@ -20,7 +20,7 @@ namespace Project.Service.Services
 
         // VehicleMake operations
 
-        public async Task<PagingResponseDto<VehicleMake>> GetAllMakesAsync(VehicleMakePagingDto? pagingParameters = null)
+        public async Task<IPagingResponseDto<IVehicleMake>> GetAllMakesAsync(VehicleMakePagingDto? pagingParameters = null)
         {
             IQueryable<VehicleMake> query = _context.VehicleMakes.AsNoTracking();
 
@@ -56,7 +56,7 @@ namespace Project.Service.Services
                 {
                     items = await query.ToListAsync();
 
-                    return new PagingResponseDto<VehicleMake>
+                    return new PagingResponseDto<IVehicleMake>
                     {
                         Items = items,
                         PageNumber = 1,
@@ -71,7 +71,7 @@ namespace Project.Service.Services
 
                 items = await query.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
 
-                return new PagingResponseDto<VehicleMake>
+                return new PagingResponseDto<IVehicleMake>
                 {
                     Items = items,
                     PageNumber = pageNumber,
@@ -83,7 +83,7 @@ namespace Project.Service.Services
             {
                 var items = await query.OrderBy(m => m.Name).ToListAsync();
 
-                return new PagingResponseDto<VehicleMake>
+                return new PagingResponseDto<IVehicleMake>
                 {
                     Items = items,
                     PageNumber = 1,
@@ -93,7 +93,7 @@ namespace Project.Service.Services
             }
         }
 
-        public async Task<VehicleMake?> GetMakeByIdAsync(int id)
+        public async Task<IVehicleMake?> GetMakeByIdAsync(int id)
         {
             return await _context.VehicleMakes
                 // .Include(m => m.Models)
@@ -101,7 +101,7 @@ namespace Project.Service.Services
                 .FirstOrDefaultAsync(m => m.Id == id);
         }
 
-        public async Task<VehicleMake> CreateMakeAsync(VehicleMake make)
+        public async Task<IVehicleMake> CreateMakeAsync(VehicleMake make)
         {
             await _context.VehicleMakes.AddAsync(make);
             await _context.SaveChangesAsync();
@@ -142,7 +142,7 @@ namespace Project.Service.Services
 
         // VehicleModel operations
 
-        public async Task<PagingResponseDto<VehicleModel>> GetAllModelsAsync(VehicleModelPagingDto? pagingParameters = null)
+        public async Task<IPagingResponseDto<IVehicleModel>> GetAllModelsAsync(VehicleModelPagingDto? pagingParameters = null)
         {
             IQueryable<VehicleModel> query = _context.VehicleModels
                 .Include(m => m.Make)
@@ -198,7 +198,7 @@ namespace Project.Service.Services
 
                 int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
 
-                return new PagingResponseDto<VehicleModel>
+                return new PagingResponseDto<IVehicleModel>
                 {
                     Items = items,
                     PageNumber = pageNumber,
@@ -210,7 +210,7 @@ namespace Project.Service.Services
             {
                 var items = await query.OrderBy(m => m.Name).ToListAsync();
 
-                return new PagingResponseDto<VehicleModel>
+                return new PagingResponseDto<IVehicleModel>
                 {
                     Items = items,
                     PageNumber = 1,
@@ -220,7 +220,7 @@ namespace Project.Service.Services
             }
         }
 
-        public async Task<VehicleModel?> GetModelByIdAsync(int id)
+        public async Task<IVehicleModel?> GetModelByIdAsync(int id)
         {
             return await _context.VehicleModels
                 .Include(m => m.Make)
@@ -228,7 +228,7 @@ namespace Project.Service.Services
                 .FirstOrDefaultAsync(m => m.Id == id);
         }
 
-        public async Task<VehicleModel> CreateModelAsync(VehicleModel model)
+        public async Task<IVehicleModel> CreateModelAsync(VehicleModel model)
         {
             bool makeExists = await _context.VehicleMakes.AnyAsync(m => m.Id == model.MakeId);
             if (!makeExists)

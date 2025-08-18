@@ -9,8 +9,8 @@ namespace Project.Service.Services
 {
     public interface IUserService
     {
-        Task<User?> GetUserByEmailAsync(string email);
-        Task<User> CreateUserAsync(RegisterDto dto);
-        Task<User?> ValidateCredentialsAsync(string email, string password);
+        Task<IUser?> GetUserByEmailAsync(string email);
+        Task<IUser> CreateUserAsync(RegisterDto dto);
+        Task<IUser?> ValidateCredentialsAsync(string email, string password);
     }
 }
